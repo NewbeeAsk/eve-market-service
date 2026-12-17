@@ -1,0 +1,206 @@
+.multibuy {
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #262b55;
+  border-radius: 0.75rem;
+  background: #0c0f24;
+}
+
+.multibuy__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.multibuy__title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.multibuy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Under the buttons, not beside them. */
+.multibuy__actions .multibuy__copy-status {
+  flex-basis: 100%;
+}
+
+/* One item per line, the name taking the free width. */
+.multibuy--single-column .multibuy__items {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  margin-top: 0;
+}
+
+.multibuy--single-column .multibuy__item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multibuy--single-column .multibuy__empty {
+  margin-top: 0;
+}
+
+.multibuy__copy-button,
+.multibuy__clear-button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.multibuy__copy-button {
+  border: 1px solid #7c5cff;
+  background: linear-gradient(135deg, #7c5cff, #4d3bd6);
+  color: #ffffff;
+}
+
+.multibuy__clear-button {
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+}
+
+.multibuy__empty {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: #9aa3c7;
+}
+
+.multibuy__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.multibuy__item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.7rem;
+  border: 1px solid #262b55;
+  border-radius: 0.5rem;
+  background: #11142b;
+  color: #c7cbee;
+}
+
+.multibuy__quantity {
+  width: 5rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.35rem;
+  border: 1px solid #3a3f6b;
+  background: #0c0f24;
+  color: #f1f2fb;
+  font-size: 0.9rem;
+}
+
+.multibuy__quantity:focus {
+  outline: 2px solid #7c5cff;
+  border-color: #7c5cff;
+}
+
+.multibuy__remove-button {
+  padding: 0 0.4rem;
+  border: none;
+  background: transparent;
+  color: #9aa3c7;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.multibuy__remove-button:hover,
+.multibuy__remove-button:focus {
+  color: #ff8a9b;
+}
+
+.multibuy__copy-status {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+.multibuy__copy-status--success {
+  color: #5ee6b0;
+}
+
+.multibuy__copy-status--error {
+  color: #ff8a9b;
+}
+
+/* MultibuyDropdown: the list as a toolbar control. */
+.multibuy-dropdown {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.multibuy-dropdown .multibuy__copy-button,
+.multibuy-dropdown .multibuy__clear-button {
+  padding: 0.55rem 0.9rem;
+}
+
+/* Opens under the toggle, over the table, so it never pushes the page down. */
+.multibuy-dropdown__panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 20;
+  width: min(30rem, 90vw);
+}
+
+.multibuy-dropdown__panel .multibuy {
+  margin: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  scrollbar-width: thin;
+  scrollbar-color: #3a3f6b transparent;
+}
+
+.multibuy-dropdown__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #3a3f6b;
+  border-radius: 0.5rem;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.multibuy-dropdown__toggle:hover,
+.multibuy-dropdown__toggle:focus,
+.multibuy-dropdown__toggle--open {
+  border-color: #7c5cff;
+}
+
+.multibuy-dropdown__count {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: #262b55;
+  color: #c7cbee;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}

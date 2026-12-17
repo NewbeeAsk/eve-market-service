@@ -1,0 +1,58 @@
+name: eve-deployment
+
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:17.2
+    container_name: eve_db
+    environment:
+      # Credentials come from deployment/.env (gitignored; copy .env.example) - never commit them.
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set - copy deployment/.env.example to deployment/.env}
+      POSTGRES_DB: eve_db
+    ports:
+      # Bound to localhost only: reachable from this machine (IDE, tests), not from the network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d eve_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../backend
+    container_name: eve_backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres-db:5432/eve_db
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set - copy deployment/.env.example to deployment/.env}
+      ESI_USER_AGENT: ${ESI_USER_AGENT:-EveMarketService}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../frontend/eve_web
+    container_name: eve_frontend
+    environment:
+      # Runtime (not build-time) config, rewritten into env-config.js at container startup by
+      # docker-entrypoint.d/40-env-config.sh - defaults to this project's previous hardcoded local-dev value, so
+      # plain `docker compose up` behavior is unchanged unless this is overridden (eve-004).
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:8080}
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

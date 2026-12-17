@@ -1,0 +1,537 @@
+.market {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+/* Sidebar */
+.market__sidebar {
+  flex: 1 1 300px;
+  max-width: 360px;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem;
+  background: #0c0f24;
+  border: 1px solid #262b55;
+  border-radius: 0.75rem;
+  box-sizing: border-box;
+  align-self: flex-start;
+  /* Narrow screens (stacked layout): the tree still scrolls inside the sidebar. */
+  max-height: 70vh;
+}
+
+/* Multibuy tab: the list scrolls inside the sidebar too. */
+.market__sidebar > .multibuy {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.market__sidebar-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: #11142b;
+  border: 1px solid #262b55;
+  border-radius: 0.5rem;
+}
+
+.market__sidebar-tab {
+  flex: 1;
+  padding: 0.45rem 0;
+  border: none;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: #9aa3c7;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.market__sidebar-tab[aria-selected='true'] {
+  background: #7c5cff;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* The Multibuy panel sits inside the sidebar card already. */
+.market__sidebar .multibuy {
+  margin: 0;
+  border: none;
+  padding: 0.25rem;
+}
+
+/* Content */
+.market__content {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.market__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.market__hub-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.market__hub-select {
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 0.95rem;
+}
+
+.market__placeholder {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #9aa3c7;
+  border: 1px dashed #3a3f6b;
+  border-radius: 0.75rem;
+}
+
+/* Browser */
+.market-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.market-browser__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.market-browser__search-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.market-browser__search {
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 0.95rem;
+}
+
+.market-browser__search:focus {
+  outline: 2px solid #7c5cff;
+  border-color: #7c5cff;
+}
+
+.market-browser__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.market-browser__group,
+.market-browser__item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2rem;
+  box-sizing: border-box;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  padding-right: 0.5rem;
+  border: none;
+  border-radius: 0.35rem;
+  background: transparent;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.market-browser__group {
+  color: #e2e5fb;
+}
+
+.market-browser__group svg {
+  flex: none;
+  color: #9aa3c7;
+}
+
+.market-browser__item {
+  color: #c7cbee;
+  text-decoration: none;
+}
+
+.market-browser__group:hover,
+.market-browser__item:hover {
+  background: #161a3c;
+}
+
+.market-browser__item--selected {
+  background: #2b2468;
+  color: #ffffff;
+}
+
+.market-browser__muted {
+  margin: 0.25rem;
+  color: #9aa3c7;
+  font-size: 0.9rem;
+}
+
+.market-browser__error {
+  margin: 0.25rem;
+  color: #ff8a9b;
+  font-size: 0.9rem;
+}
+
+/* Item panel */
+.market-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.market-item__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.market-item__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 0.6rem;
+  background: #161a3c;
+  border: 1px solid #3a3f6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #c7cbee;
+}
+
+.market-item__title {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.market-item .market-item__name {
+  margin: 0;
+  font-size: 1.75rem;
+  text-align: left;
+}
+
+.market-item__muted {
+  margin: 0;
+  color: #9aa3c7;
+  font-size: 0.85rem;
+}
+
+.market-item__error {
+  margin: 0;
+  color: #ff8a9b;
+}
+
+.market-item__add {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #7c5cff;
+  background: linear-gradient(135deg, #7c5cff, #4d3bd6);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.market-item__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.market-item__stat {
+  padding: 0.85rem 1rem;
+  border: 1px solid #262b55;
+  border-radius: 0.6rem;
+  background: #0c0f24;
+}
+
+.market-item__stat-label {
+  font-size: 0.75rem;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.market-item__stat-value {
+  margin-top: 0.35rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.market-item__stat-value--sell,
+.market-item__price--sell,
+.market-item__orders-title--sell {
+  color: #ffb35c;
+}
+
+.market-item__stat-value--buy,
+.market-item__price--buy,
+.market-item__orders-title--buy {
+  color: #6cb6ff;
+}
+
+.market-item__tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #262b55;
+}
+
+.market-item__tab {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #9aa3c7;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.market-item__tab[aria-selected='true'] {
+  color: #ffffff;
+  border-bottom-color: #7c5cff;
+}
+
+.market-item__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.market-item__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c7cbee;
+  font-size: 0.9rem;
+}
+
+.market-item__orders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.market-item__orders-title {
+  margin: 0;
+  font-size: 1rem;
+  text-align: left;
+}
+
+
+.market-item__table-wrapper {
+  /* Narrow screens: a fixed height. Wide screens: see the min-width media query at the end. */
+  height: 320px;
+  overflow: auto;
+  border: 1px solid #262b55;
+  border-radius: 0.6rem;
+  box-sizing: border-box;
+}
+
+.market-item__table-wrapper .market-item__muted {
+  padding: 1rem;
+}
+
+.market-item__table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.market-item__table th {
+  position: sticky;
+  top: 0;
+  background: #161a3c;
+  color: #9aa3c7;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid #262b55;
+}
+
+.market-item__table td {
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid #1d2142;
+  font-size: 0.875rem;
+  color: #c7cbee;
+}
+
+.market-item__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.market-item__table tbody tr:hover td {
+  background: #161a3c;
+}
+
+.market-item__table .market-item__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-item__ranges {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.market-item__range {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #c7cbee;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.market-item__range[aria-pressed='true'] {
+  border-color: #7c5cff;
+  background: #2b2468;
+  color: #ffffff;
+}
+
+/* Chart */
+.market-chart {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid #262b55;
+  border-radius: 0.6rem;
+  background: #0c0f24;
+}
+
+.market-chart__caption,
+.market-chart__axis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9aa3c7;
+}
+
+.market-chart__caption strong {
+  color: #f1f2fb;
+}
+
+.market-chart__svg {
+  width: 100%;
+  height: 260px;
+  display: block;
+}
+
+.market-chart__grid {
+  stroke: #1d2142;
+  stroke-width: 1;
+}
+
+.market-chart__volume {
+  fill: #262b55;
+}
+
+.market-chart__line {
+  fill: none;
+  stroke: #7c5cff;
+  stroke-width: 2.5;
+}
+
+.market-chart__empty {
+  color: #9aa3c7;
+}
+
+/* eve-035: on a wide screen the Market page fills exactly the window under the nav bar (see
+   App.css) and nothing scrolls the whole page: the sidebar tree and the item column scroll
+   inside themselves, and Sellers and Buyers split the space left under the item header, stats
+   and tabs into two equal halves. */
+@media (min-width: 900px) {
+  .market {
+    height: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .market__sidebar {
+    align-self: stretch;
+    max-height: none;
+  }
+
+  .market__content {
+    min-height: 0;
+    overflow-y: auto;
+    gap: 0.75rem;
+  }
+
+  .market-item {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 1rem;
+  }
+
+  .market-item__panel--orders {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 0.75rem;
+  }
+
+  .market-item__orders {
+    flex: 1 1 0;
+    min-height: 140px;
+  }
+
+  .market-item__table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+  }
+}
+
+.market-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}

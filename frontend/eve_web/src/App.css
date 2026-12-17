@@ -1,0 +1,36 @@
+.App {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% -10%, #241b52 0%, #0a0c1f 55%, #05060f 100%);
+  color: #f1f2fb;
+}
+
+/* eve-035: the page padding moved here from .App so the NavBar runs edge to edge above it. */
+.App__content {
+  padding: 2.5rem 1rem 3rem;
+}
+
+/* eve-035: on a wide screen the Market page is exactly one window tall - the content area
+   takes whatever the nav bar leaves, and the page itself never scrolls (its panes do). */
+@media (min-width: 900px) {
+  .App:has(.market) {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .App:has(.market) .App__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+}
+
+.App h1 {
+  text-align: center;
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  letter-spacing: 0.03em;
+  color: #f1f2fb;
+}

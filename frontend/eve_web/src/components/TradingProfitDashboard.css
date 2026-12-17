@@ -1,0 +1,277 @@
+.dashboard {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.dashboard__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard__search-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dashboard__search-input {
+  padding: 0.55rem 0.75rem;
+  min-width: 220px;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 1rem;
+}
+
+.dashboard__search-input:focus {
+  outline: 2px solid #7c5cff;
+  border-color: #7c5cff;
+}
+
+.dashboard__hub-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dashboard__hub-select {
+  padding: 0.55rem 0.75rem;
+  min-width: 140px;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 1rem;
+}
+
+.dashboard__hub-select:focus {
+  outline: 2px solid #7c5cff;
+  border-color: #7c5cff;
+}
+
+.dashboard__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.dashboard__filter-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dashboard__filter-input {
+  padding: 0.55rem 0.75rem;
+  width: 110px;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 1rem;
+}
+
+.dashboard__filter-input:focus {
+  outline: 2px solid #7c5cff;
+  border-color: #7c5cff;
+}
+
+.dashboard__sync {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dashboard__sync-button {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #7c5cff;
+  background: linear-gradient(135deg, #7c5cff, #4d3bd6);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard__sync-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #3a3f6b;
+  border-color: #3a3f6b;
+}
+
+.dashboard__sync-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9aa3c7;
+}
+
+.dashboard__sync-status--error {
+  color: #ff8a9b;
+}
+
+.dashboard__sync-status--complete {
+  color: #5ee6b0;
+}
+
+.dashboard__message {
+  padding: 1.75rem;
+  border-radius: 0.75rem;
+  background: #11142b;
+  border: 1px solid #262b55;
+  text-align: center;
+  color: #c7cbee;
+}
+
+.dashboard__message--error {
+  border-color: #ff4d6d;
+  color: #ff8a9b;
+}
+
+.dashboard__table-wrapper {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid #262b55;
+}
+
+.dashboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0c0f24;
+}
+
+.dashboard__table th,
+.dashboard__table td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid #1d2142;
+  white-space: nowrap;
+}
+
+.dashboard__table thead th {
+  background: #161a3c;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+.dashboard__table tbody tr:nth-child(even) {
+  background: #0e1130;
+}
+
+.dashboard__table tbody tr:hover {
+  background: #1a1f45;
+}
+
+.dashboard__row-link {
+  color: #c7cbee;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.dashboard__row-link:hover,
+.dashboard__row-link:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.dashboard__sort-button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dashboard__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  color: #9aa3c7;
+  font-size: 0.9rem;
+}
+
+.dashboard__pagination-button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  cursor: pointer;
+}
+
+.dashboard__pagination-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dashboard__add-column {
+  width: 2.5rem;
+  text-align: center;
+}
+
+.dashboard__add-button {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid #3a3f6b;
+  border-radius: 0.4rem;
+  background: #11142b;
+  color: #c7cbee;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dashboard__add-button:hover,
+.dashboard__add-button:focus {
+  border-color: #7c5cff;
+  color: #ffffff;
+}
+
+/* The item is already in the Multibuy list: the button removes it. */
+.dashboard__add-button--added {
+  border-color: #b8455a;
+  background: #3a1420;
+  color: #ff8a9b;
+}
+
+.dashboard__add-button--added:hover,
+.dashboard__add-button--added:focus {
+  border-color: #ff8a9b;
+  color: #ffffff;
+}
+
+.dashboard__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

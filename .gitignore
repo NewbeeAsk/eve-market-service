@@ -1,0 +1,7 @@
+# Local secrets: deployment/.env holds real credentials, only the .example is committed.
+.env
+.env.*
+!.env.example
+
+# Claude Code agent worktrees (local only).
+.claude/worktrees/

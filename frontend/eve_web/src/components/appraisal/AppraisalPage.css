@@ -1,0 +1,251 @@
+.appraisal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0 1.5rem;
+  text-align: left;
+}
+
+/* .App h1 centres page titles; this one sits left, like Inter-Hub Trading's. */
+.App .appraisal__title {
+  margin: 0;
+  text-align: left;
+  font-size: 1.9rem;
+}
+
+.appraisal__subtitle {
+  margin: 0.35rem 0 0;
+  color: #9aa3c7;
+  font-size: 0.9rem;
+}
+
+.appraisal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid #262b55;
+  border-radius: 0.75rem;
+  background: #0c0f24;
+}
+
+.appraisal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: #9aa3c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.appraisal__textarea,
+.appraisal__select {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 0.95rem;
+}
+
+.appraisal__textarea {
+  min-height: 10rem;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: normal;
+  tab-size: 12;
+}
+
+.appraisal__select {
+  min-width: 140px;
+}
+
+.appraisal__textarea:focus,
+.appraisal__select:focus {
+  outline: 2px solid #7c5cff;
+  border-color: #7c5cff;
+}
+
+.appraisal__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+
+.appraisal__button {
+  padding: 0.55rem 1.2rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f6b;
+  background: #11142b;
+  color: #f1f2fb;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.appraisal__button--primary {
+  border-color: #7c5cff;
+  background: #7c5cff;
+  font-weight: 600;
+}
+
+.appraisal__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.appraisal__message {
+  margin: 0;
+  color: #c7cbee;
+}
+
+.appraisal__message--error {
+  color: #ff8a8a;
+}
+
+.appraisal__result {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.appraisal__result--busy {
+  opacity: 0.6;
+}
+
+.appraisal__totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.appraisal__total {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 12rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #262b55;
+  border-radius: 0.75rem;
+  background: #0c0f24;
+}
+
+.appraisal__total--main {
+  border-color: #7c5cff;
+}
+
+.appraisal__total-label {
+  color: #9aa3c7;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.appraisal__total-value {
+  color: #f1f2fb;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.appraisal__total--main .appraisal__total-value {
+  font-size: 1.45rem;
+}
+
+.appraisal__note {
+  flex-basis: 100%;
+  margin: 0;
+  color: #9aa3c7;
+  font-size: 0.85rem;
+}
+
+.appraisal__table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #262b55;
+  border-radius: 0.75rem;
+  background: #0c0f24;
+}
+
+.appraisal__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.appraisal__table th,
+.appraisal__table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #1d2147;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.appraisal__table thead th {
+  background: #141838;
+  color: #9aa3c7;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.appraisal__table tbody tr:last-child th,
+.appraisal__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.appraisal__table tbody tr:hover th,
+.appraisal__table tbody tr:hover td {
+  background: #12163a;
+}
+
+.appraisal__table .appraisal__name-column {
+  text-align: left;
+  white-space: normal;
+  min-width: 14rem;
+}
+
+.appraisal__strong {
+  color: #f1f2fb;
+  font-weight: 600;
+}
+
+.appraisal__row--unpriced td,
+.appraisal__row--unpriced th {
+  color: #6f7699;
+}
+
+.appraisal__item-link {
+  color: #b9a8ff;
+  text-decoration: none;
+}
+
+.appraisal__item-link:hover,
+.appraisal__item-link:focus {
+  color: #ffffff;
+}
+
+.appraisal__unknown {
+  padding: 1rem;
+  border: 1px solid #5a2a3a;
+  border-radius: 0.75rem;
+  background: #1a0f1c;
+  color: #e6c4cf;
+  font-size: 0.9rem;
+}
+
+.App .appraisal__unknown-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.appraisal__unknown ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
