@@ -79,7 +79,7 @@ Repository secrets і variables та самі Actions (2000 хв/міс) дос�
    - змінні `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `CORS_ALLOWED_ORIGINS`, `ESI_USER_AGENT` з `/opt/eve/.env` на сервері;
    - логи через `awslogs` у CloudWatch (Roadmap, день 12).
 6. Створити `deployment/aws/deploy.sh` — скрипт, який виконується **на EC2** (див. крок 6).
-7. Перевірити локально, що все зелене: `./mvnw -B verify` у `backend/`, `CI=true npm test -- --watchAll=false` і `npm run build` у `frontend/eve_web`.
+7. Перевірити локально, що все зелене: `./mvnw -B verify` у `backend/`, `CI=true npm test -- --watchAll=false` і `npm run build` у `frontend`.
 
 **Готово, коли:** `git grep -i password` не показує жодного справжнього значення, тести зелені.
 
@@ -145,14 +145,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend/eve_web
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: frontend/eve_web/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci --legacy-peer-deps
       - run: npm test -- --watchAll=false
         env:
@@ -165,7 +165,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t eve-backend:ci backend
-      - run: docker build -t eve-frontend:ci frontend/eve_web
+      - run: docker build -t eve-frontend:ci frontend
 ```
 
 Кроки:
@@ -401,14 +401,14 @@ jobs:
     environment: production
     defaults:
       run:
-        working-directory: frontend/eve_web
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: frontend/eve_web/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci --legacy-peer-deps && npm run build
       - name: Bake runtime API URL into env-config.js
         env:

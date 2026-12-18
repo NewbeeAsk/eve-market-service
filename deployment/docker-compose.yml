@@ -41,7 +41,7 @@ services:
 
   frontend:
     build:
-      context: ../frontend/eve_web
+      context: ../frontend
     container_name: eve_frontend
     environment:
       # Runtime (not build-time) config, rewritten into env-config.js at container startup by

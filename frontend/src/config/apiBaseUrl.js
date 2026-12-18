@@ -3,7 +3,7 @@
 // public/env-config.js script tag loading before the app bundle - is always honored.
 //
 // This is deliberately NOT a CRA build-time REACT_APP_* var: this app is built once into a
-// Docker image (frontend/eve_web/Dockerfile), and a build-time var would require rebuilding the
+// Docker image (frontend/Dockerfile), and a build-time var would require rebuilding the
 // image per deployment target. Instead, `window._env_` is populated at container *startup* by
 // docker-entrypoint.d/40-env-config.sh running `envsubst` over public/env-config.js against the API_BASE_URL
 // environment variable (see deployment/docker-compose.yml's `frontend` service).
