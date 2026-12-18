@@ -116,7 +116,7 @@ class SnapshotLatestMarkerIntegrationTest {
     }
 
     @Test
-    void startup_createsThePartialIndex_andMarksEveryConfiguredHub() {
+    void startup_marksEveryConfiguredHub_andThePartialIndexComesFromTheMigration() {
         ItemSnapshot jitaRow = save(rifter, "jita", 1.0);
         ItemSnapshot hekRow = save(punisher, "hek", 2.0);
 

@@ -53,6 +53,8 @@ class SyncRunReconcilerApplicationReadyIntegrationTest {
     }
 
     private long insertOrphanedSyncRunRow() throws Exception {
+        // eve-046: on a fresh database (CI) no context has run the migrations yet.
+        TestDatabase.migrate();
         try (Connection connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
              PreparedStatement statement = connection.prepareStatement(
                      "INSERT INTO sync_run (started_at, trigger_type, hub) VALUES (?, ?, ?)",

@@ -1,5 +1,7 @@
 package com.eve.eve.services;
 
+import org.flywaydb.core.Flyway;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -34,6 +36,14 @@ final class TestDatabase {
                     "DB_PASSWORD is not set: export it or copy deployment/.env.example to deployment/.env");
         }
         return password;
+    }
+
+    /**
+     * Brings the test database up to the latest Flyway migration, for tests that write rows over
+     * raw JDBC before any Spring context (which would run the migrations) has started.
+     */
+    static void migrate() {
+        Flyway.configure().dataSource(url(), username(), password()).load().migrate();
     }
 
     private static String value(String key, String fallback) {

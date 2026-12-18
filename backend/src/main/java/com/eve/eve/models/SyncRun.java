@@ -41,11 +41,8 @@ public class SyncRun {
     private SyncTriggerType triggerType;
 
     // eve-034: which of the 5 configured trade hubs (slug, e.g. "jita") this sync run was for.
-    //
-    // B-1 code-review fix: @ColumnDefault is required, not cosmetic - see ItemSnapshot.hub's
-    // identical comment for why (Postgres rejects a NOT NULL column add with no DEFAULT against
-    // a table that already has rows, which live eve_db's sync_run table does). See
-    // HubColumnDdlMigrationIntegrationTest for the regression test.
+    // The DEFAULT 'jita' comes from the Flyway migrations (eve-046); @ColumnDefault only
+    // documents it here.
     @Getter
     @Column(name = "hub", nullable = false)
     @ColumnDefault("'jita'")

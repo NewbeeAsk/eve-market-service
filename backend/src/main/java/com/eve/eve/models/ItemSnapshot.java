@@ -60,26 +60,18 @@ public class ItemSnapshot {
 
     // eve-034: which of the 5 configured trade hubs (slug, e.g. "jita") this snapshot was
     // collected from. Not null: every real snapshot comes from exactly one hub.
-    //
-    // B-1 code-review fix: @ColumnDefault is required, not cosmetic. Without it, Hibernate's
-    // ddl-auto=update emits `ALTER TABLE item_snapshot ADD COLUMN hub varchar(255) not null` with
-    // no DEFAULT when migrating a pre-eve-034 table - Postgres rejects that against any table
-    // that already has rows ("column \"hub\" ... contains null values"), which is exactly live
-    // eve_db's situation. With @ColumnDefault, Hibernate emits
-    // `... DEFAULT 'jita' NOT NULL`, which Postgres backfills correctly - also semantically
-    // correct, since every pre-eve-034 row really is Jita data by definition. See
-    // HubColumnDdlMigrationIntegrationTest for the regression test.
+    // The schema (and this column's DEFAULT 'jita') comes from the Flyway migrations
+    // (eve-046); @ColumnDefault only documents it here.
     @Getter
     @Column(name = "hub", nullable = false)
     @ColumnDefault("'jita'")
     private String hub;
 
     // eve-042: true on exactly one row per (item, hub) - its newest snapshot - so the dashboard
-    // reads ~16k current rows through a small partial index (created by SnapshotLatestMarker:
+    // reads ~16k current rows through a small partial index (created by V1__init.sql:
     // JPA's @Index cannot express "WHERE is_latest") instead of a max(id) subquery over the whole
     // history. Set only by SnapshotLatestMarker after each hub sync; a newly saved snapshot is
-    // false until then. @ColumnDefault for the same reason as hub above: adding a NOT NULL column
-    // to a table that already has rows needs a DEFAULT.
+    // false until then. @ColumnDefault documents the migration's DEFAULT false, as for hub above.
     @Getter
     @Column(name = "is_latest", nullable = false)
     @ColumnDefault("false")

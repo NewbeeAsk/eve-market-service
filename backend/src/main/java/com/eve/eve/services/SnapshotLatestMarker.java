@@ -28,10 +28,8 @@ public class SnapshotLatestMarker {
 
     private static final Logger log = LoggerFactory.getLogger(SnapshotLatestMarker.class);
 
-    // Partial index: only the ~16k current rows per hub, so it stays small however long the
-    // history grows. JPA's @Index cannot express the WHERE clause, hence plain DDL here.
-    static final String CREATE_INDEX_SQL =
-            "CREATE INDEX IF NOT EXISTS idx_item_snapshot_latest ON item_snapshot (hub) WHERE is_latest";
+    // The partial index these queries read through (idx_item_snapshot_latest) is created by the
+    // Flyway migration V1__init.sql (eve-046), not here.
 
     private static final String HIGHEST_FLAGGED_ID_SQL =
             "SELECT COALESCE(MAX(id), 0) FROM item_snapshot WHERE hub = ? AND is_latest";
@@ -99,7 +97,7 @@ public class SnapshotLatestMarker {
     }
 
     /**
-     * Creates the partial index and brings every hub's flags up to date (the one-time backfill
+     * Brings every hub's flags up to date (the one-time backfill
      * for rows saved before this column existed; a cheap no-op afterwards). Runs on the startup
      * thread right after the app is ready, so the window in which the dashboard shows no rows
      * after the very first deploy is as short as the backfill itself (~100k rows: about a second).
@@ -109,7 +107,6 @@ public class SnapshotLatestMarker {
         if (!markOnStartup) {
             return;
         }
-        jdbcTemplate.execute(CREATE_INDEX_SQL);
         for (EsiProperties.Hub hub : esiProperties.getHubs()) {
             markLatestSafely(hub.getSlug());
         }
