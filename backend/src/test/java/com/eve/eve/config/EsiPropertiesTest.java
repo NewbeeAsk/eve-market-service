@@ -35,7 +35,7 @@ class EsiPropertiesTest {
         contextRunner.run(context -> {
             EsiProperties properties = context.getBean(EsiProperties.class);
             assertThat(properties.getBaseUrl()).isEqualTo("https://esi.evetech.net");
-            assertThat(properties.getUserAgent()).isEqualTo("EveMarketService");
+            assertThat(properties.getUserAgent()).isEqualTo("Broken");
             assertThat(properties.getHubs()).hasSize(5);
             assertThat(properties.findHubBySlug("jita")).isPresent();
             assertThat(properties.findHubBySlug("jita").get().getDisplayName()).isEqualTo("Jita");
